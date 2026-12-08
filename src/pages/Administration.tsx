@@ -18,15 +18,6 @@ const tableConfigs = [
     dateColumns: [4, 5],
   },
   {
-    table: "vacataires", label: "Vacataires", minColumns: 28,
-    columns: ["code_siham","categorie_siham","libelle_court_siham","libelle_long_siham","date_deb","date_fin","references_reglementaires","cas_utilisation","permanent_temporaire","regle_durees","type_contrat","cat_fp","sous_categorie","obligations_statutaires_enseignement","bibliotheque_actes","infos_complementaires","mode_gestion_remuneration","grade_tg","pseudo_grade","echelon","indice_brut_majore_force","situation_statutaire","regime_securite_sociale","regime_retraite","code_libelle_harpege","rg_pour_rdd","code_cisirh","libelle_cisirh"],
-    dateColumns: [4, 5],
-  },
-  {
-    table: "heberges", label: "Hébergés", minColumns: 1,
-    columns: ["code_siham","libelle_court_siham","libelle_long_siham","references_reglementaires","cas_utilisation","bibliotheque_actes","sous_categorie","infos_complementaires","grade_tg","code_cisirh","libelle_cisirh"],
-  },
-  {
     table: "actes", label: "Actes", minColumns: 14,
     columns: ["code","libelle","libelle_complementaire","type_arrete_decision","type_population","numero_ordre","code_visa","visa","type_population_2","numero_ordre_2","code_article","article","processus","octroi_renouvellement"],
   },
