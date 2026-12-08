@@ -16,7 +16,6 @@ const dateFieldsMap: Record<string, string[]> = {
   emplois: ["date_effet"],
   modalites: ["date_deb_validite", "date_fin_validite"],
   diplomes: ["date_deb_validite", "date_fin_validite"],
-  etablissements: [],
   uo: [],
 };
 
@@ -94,7 +93,6 @@ export const exportAllDataToExcel = async () => {
       { table: "emplois", sheet: "Emplois", order: "emploi" },
       { table: "modalites", sheet: "Modalités", order: "code" },
       { table: "diplomes", sheet: "Diplômes", order: "code" },
-      { table: "etablissements", sheet: "Établissements", order: "code_uai" },
       { table: "uo", sheet: "UO", order: "code_uo" },
       { table: "centres_couts", sheet: "Centres de coûts", order: "code_centre_cout" },
     ];

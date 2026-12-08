@@ -66,10 +66,6 @@ const tableConfigs = [
     dateColumns: [6, 7],
   },
   {
-    table: "etablissements", label: "Établissements", minColumns: 1,
-    columns: ["code_uai","nom_etablissement","type_etablissement","adresse","code_postal","ville","academie","telephone","email"],
-  },
-  {
     table: "uo", label: "UO", minColumns: 1, sheet: 1,
     columns: ["code_uo","libelle_long","libelle_court","code_uo_mere","type","niveau","code_uai","statut","responsable_composante","responsable_administratif","numero_voie","complement_adresse","adresse","code_postal","ville","code_uo_p5_p7","code_uo_bis","code_uo_site_associe","groupe_eval","groupe_phare"],
   },

@@ -17,7 +17,6 @@ import Conges from "./pages/Conges";
 import Emplois from "./pages/Emplois";
 import Modalites from "./pages/Modalites";
 import Diplomes from "./pages/Diplomes";
-import Etablissements from "./pages/Etablissements";
 import UO from "./pages/UO";
 import Organigramme from "./pages/Organigramme";
 import Administration from "./pages/Administration";
@@ -48,7 +47,6 @@ const App = () => (
               <Route path="/emplois" element={<Emplois />} />
               <Route path="/modalites" element={<Modalites />} />
               <Route path="/diplomes" element={<Diplomes />} />
-              <Route path="/etablissements" element={<Etablissements />} />
               <Route path="/uo" element={<UO />} />
               <Route path="/organigramme" element={<Organigramme />} />
               <Route path="/centres-couts" element={<CentresCouts />} />
