@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -34,6 +34,7 @@ export type Database = {
           type_population_2: string | null
           visa: string | null
         }
+        ComputedFields: never
         Insert: {
           article?: string | null
           code?: string | null
@@ -88,6 +89,7 @@ export type Database = {
           population: string | null
           uo_affectation_principale: string | null
         }
+        ComputedFields: never
         Insert: {
           affectation_generale?: string | null
           centre_financier?: string | null
@@ -128,6 +130,7 @@ export type Database = {
           libelle_long: string | null
           tem_exclusion_inclusion_reglem: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           code_up_cite?: boolean
@@ -187,6 +190,7 @@ export type Database = {
           sous_categorie: string | null
           type_contrat: string | null
         }
+        ComputedFields: never
         Insert: {
           bibliotheque_actes?: string | null
           cas_utilisation?: string | null
@@ -278,6 +282,7 @@ export type Database = {
           service_statutaire: string | null
           tem_exclusion_inclusion_reglem: string | null
         }
+        ComputedFields: never
         Insert: {
           categorie_statutaire?: string | null
           code?: string | null
@@ -334,6 +339,7 @@ export type Database = {
           modele: string | null
           tem_exclusion_inclusion: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           code_up_cite?: boolean
@@ -374,6 +380,7 @@ export type Database = {
           id: string
           libelle_emploi: string | null
         }
+        ComputedFields: never
         Insert: {
           classification_emploi?: string | null
           cle?: string | null
@@ -413,6 +420,7 @@ export type Database = {
           type_etablissement: string | null
           ville: string | null
         }
+        ComputedFields: never
         Insert: {
           academie?: string | null
           adresse?: string | null
@@ -450,6 +458,7 @@ export type Database = {
           item_id: string
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -485,6 +494,7 @@ export type Database = {
           libelle_long: string | null
           tem_exclusion_inclusion_reglem: string | null
         }
+        ComputedFields: never
         Insert: {
           age_limite_depart_retraite?: string | null
           categorie_statutaire?: string | null
@@ -544,6 +554,7 @@ export type Database = {
           references_reglementaires: string | null
           sous_categorie: string | null
         }
+        ComputedFields: never
         Insert: {
           bibliotheque_actes?: string | null
           cas_utilisation?: string | null
@@ -595,6 +606,7 @@ export type Database = {
           temoin_lien_enfant_obligatoire: string | null
           temoin_temps_partiel: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           code_up_cite?: boolean
@@ -645,6 +657,7 @@ export type Database = {
           population_particuliere: string | null
           texte: string | null
         }
+        ComputedFields: never
         Insert: {
           cas_usage?: string | null
           code?: string | null
@@ -706,6 +719,7 @@ export type Database = {
           type: string | null
           ville: string | null
         }
+        ComputedFields: never
         Insert: {
           adresse?: string | null
           code_postal?: string | null
@@ -798,6 +812,7 @@ export type Database = {
           sous_categorie: string | null
           type_contrat: string | null
         }
+        ComputedFields: never
         Insert: {
           bibliotheque_actes?: string | null
           cas_utilisation?: string | null
