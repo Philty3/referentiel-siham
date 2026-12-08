@@ -6,7 +6,6 @@ import { formatExcelDate } from "./dateValidator";
 const dateFieldsMap: Record<string, string[]> = {
   contractuels: ["date_deb", "date_fin"],
   actes: [],
-  centres_couts: [],
   positions: ["date_debut_validite", "date_fin_validite"],
   corps: ["date_debut_validite", "date_fin_validite"],
   grades: ["date_debut_validite", "date_fin_validite"],
@@ -90,7 +89,6 @@ export const exportAllDataToExcel = async () => {
       { table: "modalites", sheet: "Modalités", order: "code" },
       { table: "diplomes", sheet: "Diplômes", order: "code" },
       { table: "uo", sheet: "UO", order: "code_uo" },
-      { table: "centres_couts", sheet: "Centres de coûts", order: "code_centre_cout" },
     ];
 
     for (const t of tables) {
