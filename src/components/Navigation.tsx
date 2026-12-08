@@ -221,6 +221,7 @@ export const Navigation = () => {
               size="sm"
               onClick={() => setLoginDialogOpen(true)}
               className="gap-1 text-xs text-muted-foreground"
+              aria-label="Accès administration"
             >
               <LogIn className="h-3 w-3" />
             </Button>

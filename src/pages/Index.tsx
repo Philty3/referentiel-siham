@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { DataTableWithPagination } from "@/components/DataTableWithPagination";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 import { fetchAllRows } from "@/lib/supabaseUtils";
 import { useToast } from "@/hooks/use-toast";
 
@@ -25,7 +25,7 @@ interface SearchResultItem {
   [key: string]: any;
 }
 
-// Configuration for each data source: source label, supabase table, fields, order column
+// Configuration de chaque source JSON : libellé, collection, champs et tri.
 const dataSourcesConfig = [
   {
     label: "Statuts contractuels",

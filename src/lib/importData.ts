@@ -1,7 +1,8 @@
 import * as XLSX from "xlsx";
 import ExcelJS from "exceljs";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 import { formatExcelDate } from "@/lib/dateValidator";
+import { workbookUrls } from "@/data/workbookUrls";
 
 type TableMapping = {
   table: string;
@@ -64,7 +65,7 @@ const mappings: TableMapping[] = [
   },
 ];
 async function readExcelFile(file: string, sheetIndex = 0): Promise<any[][]> {
-  const response = await fetch(file);
+  const response = await fetch(workbookUrls[file] || file);
   const buffer = await response.arrayBuffer();
   const workbook = XLSX.read(buffer, { type: "array" });
   const sheetName = workbook.SheetNames[sheetIndex] || workbook.SheetNames[0];

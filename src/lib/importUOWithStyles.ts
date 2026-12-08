@@ -1,5 +1,6 @@
 import ExcelJS from "exceljs";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
+import { workbookUrls } from "@/data/workbookUrls";
 
 const UO_COLUMNS = [
   "code_uo", "libelle_long", "libelle_court", "code_uo_mere", "type", "niveau",
@@ -39,7 +40,7 @@ export async function importUOWithStyles(
   try {
     onProgress?.("Lecture du fichier UO avec détection des styles...");
 
-    const response = await fetch("/data/uo.xlsx");
+    const response = await fetch(workbookUrls["/data/uo.xlsx"]);
     const buffer = await response.arrayBuffer();
 
     const workbook = new ExcelJS.Workbook();

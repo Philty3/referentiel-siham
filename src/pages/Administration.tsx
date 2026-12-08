@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
-import { Upload, Trash2, PlusCircle, LogOut, Loader2, CheckCircle2, XCircle } from "lucide-react";
+import { createJsonBackup, restoreJsonBackup, supabase } from "@/lib/localDb";
+import { deliverFile } from "@/lib/fileDelivery";
+import { Upload, Trash2, PlusCircle, LogOut, Loader2, CheckCircle2, XCircle, Download } from "lucide-react";
 import * as XLSX from "xlsx";
 import ExcelJS from "exceljs";
 import { formatExcelDate } from "@/lib/dateValidator";
@@ -76,6 +77,9 @@ const Administration = () => {
   const [importStates, setImportStates] = useState<Record<string, TableImportState>>({});
   const fileRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const [pendingAction, setPendingAction] = useState<{ table: string; mode: "append" | "replace" } | null>(null);
+  const [jsonWorking, setJsonWorking] = useState(false);
+  const [jsonBackup, setJsonBackup] = useState<Blob | null>(null);
+  const jsonInputRef = useRef<HTMLInputElement>(null);
 
   if (!isAdmin) {
     navigate("/");
@@ -229,6 +233,35 @@ const Administration = () => {
     e.target.value = "";
   };
 
+  const handleJsonExport = async () => {
+    setJsonWorking(true);
+    try {
+      const backup = await createJsonBackup();
+      setJsonBackup(backup);
+      toast({ title: "Sauvegarde JSON prête", description: "Cliquez sur Télécharger le fichier JSON pour l'enregistrer." });
+    } catch (error: any) {
+      toast({ title: "Erreur d'export JSON", description: error.message, variant: "destructive" });
+    } finally {
+      setJsonWorking(false);
+    }
+  };
+
+  const handleJsonImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setJsonWorking(true);
+    try {
+      const count = await restoreJsonBackup(await file.text());
+      setJsonBackup(null);
+      toast({ title: "Sauvegarde restaurée", description: `${count} collections JSON ont été restaurées sur ce poste.` });
+    } catch (error: any) {
+      toast({ title: "Erreur d'import JSON", description: error.message, variant: "destructive" });
+    } finally {
+      setJsonWorking(false);
+      e.target.value = "";
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto max-w-5xl px-4 py-8">
@@ -239,8 +272,40 @@ const Administration = () => {
           </Button>
         </div>
         <p className="text-muted-foreground mb-6">
-          Importez un fichier Excel pour chaque référentiel. Vous pouvez ajouter les données au contenu existant ou remplacer entièrement la table.
+          Importez un fichier Excel pour chaque référentiel. Vous pouvez ajouter les données au contenu existant ou remplacer entièrement la collection.
         </p>
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="text-base">Sauvegarde autonome JSON</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">
+              Les modifications sont enregistrées sur ce poste. Exportez une sauvegarde JSON pour les transférer vers un autre navigateur.
+            </p>
+            <input ref={jsonInputRef} type="file" accept=".json,application/json" className="hidden" onChange={handleJsonImport} />
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" onClick={handleJsonExport} disabled={jsonWorking} className="gap-2">
+                {jsonWorking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                Préparer l'export JSON
+              </Button>
+              {jsonBackup && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="gap-2"
+                  onClick={() => deliverFile(jsonBackup, `Referentiel_SIHAM_${new Date().toISOString().split("T")[0]}.json`)}
+                >
+                  <Download className="h-4 w-4" />
+                  Télécharger le fichier JSON
+                </Button>
+              )}
+              <Button size="sm" variant="outline" onClick={() => jsonInputRef.current?.click()} disabled={jsonWorking} className="gap-2">
+                <Upload className="h-4 w-4" />
+                Restaurer une sauvegarde JSON
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
         <div className="grid gap-4 md:grid-cols-2">
           {tableConfigs.map(config => {
             const state = importStates[config.table] || { status: "idle", message: "" };

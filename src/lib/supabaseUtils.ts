@@ -1,8 +1,7 @@
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 
 /**
- * Fetch all rows from a Supabase table, bypassing the default 1000-row limit.
- * Uses pagination with range queries.
+ * Lit toutes les lignes d'une collection JSON locale par pages.
  */
 export async function fetchAllRows(
   tableName: string,

@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { DataTableWithPagination } from "@/components/DataTableWithPagination";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 import { fetchAllRows } from "@/lib/supabaseUtils";
 
 const fields = [

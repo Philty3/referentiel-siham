@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { DataTableWithPagination } from "@/components/DataTableWithPagination";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 import { fetchAllRows } from "@/lib/supabaseUtils";
 
 interface StatutContractuel {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/localDb";
 import { Card } from "@/components/ui/card";
 import {
   Table,
@@ -419,6 +419,7 @@ export function DataTableWithPagination<T extends Record<string, any>>({
                                 size="sm"
                                 variant="ghost"
                                 className="h-6 w-6 p-0"
+                                aria-label="Modifier"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onEdit(row, originalIndex);
@@ -430,6 +431,7 @@ export function DataTableWithPagination<T extends Record<string, any>>({
                                 size="sm"
                                 variant="ghost"
                                 className="h-6 w-6 p-0 text-destructive hover:text-destructive"
+                                aria-label="Supprimer"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   onDelete(originalIndex);
