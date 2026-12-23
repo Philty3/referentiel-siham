@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Database, Search, FileText } from "lucide-react";
-import logoSiham from "@/assets/logo-siham.png";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -350,17 +349,6 @@ const Index = () => {
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto max-w-7xl px-3 sm:px-4 py-6 sm:py-12">
-        {/* Hero Section */}
-        <div className="mb-8 sm:mb-16 text-center">
-          <div className="mb-4 sm:mb-6 inline-flex items-center justify-center bg-white rounded-lg p-4">
-            <img src={logoSiham} alt="Logo SIHAM" style={{ width: '327px', height: '146px' }} />
-          </div>
-          <p className="mx-auto max-w-2xl text-base sm:text-xl text-muted-foreground">
-            Plateforme de consultation des référentiels principaux SIHAM.
-            Accédez facilement à vos données de référence.
-          </p>
-        </div>
-
         {/* Search Section */}
         <div className="mb-6 sm:mb-12">
           <Card className="border-2 p-3 sm:p-6">

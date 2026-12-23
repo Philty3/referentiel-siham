@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { exportAllDataToExcel } from "@/lib/exportToExcel";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect, useRef } from "react";
-import logoVideo from "@/assets/logo-video.mp4";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAdmin } from "@/contexts/AdminContext";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -32,8 +31,6 @@ export const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isReversing, setIsReversing] = useState(false);
   const [loginDialogOpen, setLoginDialogOpen] = useState(false);
   const [password, setPassword] = useState("");
 
@@ -54,30 +51,6 @@ export const Navigation = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const handleTimeUpdate = () => {
-      if (!isReversing && video.currentTime >= video.duration - 0.1) {
-        setIsReversing(true);
-        video.pause();
-        const reverseInterval = setInterval(() => {
-          if (video.currentTime <= 0.1) {
-            clearInterval(reverseInterval);
-            setIsReversing(false);
-            video.play();
-          } else {
-            video.currentTime = Math.max(0, video.currentTime - 0.033);
-          }
-        }, 33);
-      }
-    };
-
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    return () => video.removeEventListener('timeupdate', handleTimeUpdate);
-  }, [isReversing]);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -124,14 +97,6 @@ export const Navigation = () => {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4 animate-fade-in">
           <div className="flex items-center gap-2">
-            <video 
-              ref={videoRef}
-              src={logoVideo}
-              autoPlay
-              muted
-              playsInline
-              className={`h-14 w-14 object-cover rounded-full transition-transform duration-300 ${scrolled ? "scale-90" : ""}`}
-            />
             <span className={`text-xl font-bold text-foreground transition-all duration-300 ${scrolled ? "text-lg" : ""}`}>
               Référentiel SIHAM
             </span>
