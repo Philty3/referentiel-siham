@@ -98,7 +98,7 @@ export const Navigation = () => {
         <div className="flex items-center gap-4 animate-fade-in">
           <div className="flex items-center gap-2">
             <span className={`text-xl font-bold text-foreground transition-all duration-300 ${scrolled ? "text-lg" : ""}`}>
-              Référentiel SIHAM
+              Référentiel
             </span>
           </div>
           
